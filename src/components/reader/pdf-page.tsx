@@ -14,7 +14,6 @@ export const PdfPage = ({ page, width, onRetry }: PdfPageProps) => {
 
 	return (
 		<Page
-			className="pdf-page"
 			error={<PdfError onRetry={onRetry} />}
 			loading={<p className="py-12 text-center text-sm">{t("loadingPage")}</p>}
 			pageNumber={page}
