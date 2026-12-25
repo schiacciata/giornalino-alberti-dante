@@ -1,1 +1,6 @@
-export const archive = {} as const;
+export const archive = {
+  title: "Archive",
+  yearTitle: "Issues from {{year}}",
+  back: "Back to the archive",
+  empty: "There are no issues yet.",
+} as const;

@@ -1,1 +1,6 @@
-export const archive = {} as const;
+export const archive = {
+  title: "Archivio",
+  yearTitle: "Numeri del {{year}}",
+  back: "Torna all'archivio",
+  empty: "Non ci sono ancora numeri.",
+} as const;
