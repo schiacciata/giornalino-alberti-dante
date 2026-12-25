@@ -2,7 +2,7 @@
     "$schema": "https://json.schemastore.org/web-manifest",
     "short_name": "Giornalino Alberti Dante",
     "name": "Giornalino Alberti Dante",
-    "description": "Next.js, TypeScript, shadcn/ui, next-auth, zod, next-international",
+    "description": "Il giornalino scolastico Alberti Dante: leggi tutti i numeri.",
     "theme_color": "#FFFFFF",
     "background_color": "#FFFFFF",
     "display": "standalone",
@@ -36,15 +36,9 @@
     "orientation": "any",
     "shortcuts": [
         {
-            "name": "Blog",
-            "description": "Leggi gli ultimi post",
-            "url": "/blog"
-        }
-    ],
-    "protocol_handlers": [
-        {
-          "protocol": "web+giornalino",
-          "url": "/%s"
+            "name": "Archivio",
+            "description": "Sfoglia tutti i numeri",
+            "url": "/archive"
         }
     ]
 }
