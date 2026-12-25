@@ -27,6 +27,7 @@ const fakes = {
 	localStorage: {
 		getItem: (key: string) => {
 			assertStorage();
+
 			return values.get(key) ?? null;
 		},
 		setItem: (key: string, value: string) => {
@@ -37,7 +38,7 @@ const fakes = {
 };
 
 const originals = Object.keys(fakes).map(
-	(name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)] as const,
+	(name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)] as const
 );
 
 describe("useThemeStore", () => {
@@ -45,6 +46,7 @@ describe("useThemeStore", () => {
 		for (const [name, value] of Object.entries(fakes)) {
 			Object.defineProperty(globalThis, name, { configurable: true, value });
 		}
+
 		values.clear();
 		classes.clear();
 		isStorageBlocked = false;

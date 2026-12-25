@@ -10,6 +10,7 @@ import {
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { themeModeSchema } from "@/lib/theme/theme-mode-schema";
+
 import { THEME_OPTIONS } from "./theme-options";
 import { useThemeMode } from "./use-theme-mode";
 
@@ -20,7 +21,9 @@ export const ThemeToggle = () => {
 	return (
 		<DropdownMenu>
 			<DropdownMenuTrigger
-				render={<Button aria-label={t("theme.toggle")} size="icon" variant="ghost" />}
+				render={
+					<Button aria-label={t("theme.toggle")} size="icon" variant="ghost" />
+				}
 			>
 				{/* Swapped by CSS, so the icon is right before React knows the theme. */}
 				<SunIcon className="dark:hidden" />
@@ -28,7 +31,9 @@ export const ThemeToggle = () => {
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="end" className="w-auto min-w-40">
 				<DropdownMenuRadioGroup
-					onValueChange={(value) => setMode(themeModeSchema.parse(value))}
+					onValueChange={(value) => {
+						setMode(themeModeSchema.parse(value));
+					}}
 					value={mode}
 				>
 					{THEME_OPTIONS.map(({ mode: option, labelKey, icon: Icon }) => (

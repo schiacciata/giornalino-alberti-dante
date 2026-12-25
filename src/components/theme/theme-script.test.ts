@@ -11,14 +11,17 @@ interface Scenario {
 const runScript = ({ stored, prefersDark, isStorageBlocked }: Scenario) => {
 	const classes = new Set<string>();
 	const style = { colorScheme: "" };
+
 	const storage = {
 		getItem: () => {
-			if (isStorageBlocked) {
+			if (isStorageBlocked === true) {
 				throw new Error("expected storage to be readable, found it blocked");
 			}
+
 			return stored ?? null;
 		},
 	};
+
 	const page = {
 		documentElement: {
 			style,
@@ -28,9 +31,18 @@ const runScript = ({ stored, prefersDark, isStorageBlocked }: Scenario) => {
 			},
 		},
 	};
-	// oxlint-disable-next-line no-new-func -- runs the inline script against fakes
-	const run = new Function("localStorage", "matchMedia", "document", THEME_SCRIPT);
+
+	// oxlint-disable-next-line no-new-func, no-implied-eval -- runs the inline script against fakes
+	const run = new Function(
+		"localStorage",
+		"matchMedia",
+		"document",
+		THEME_SCRIPT
+	);
+
+	// oxlint-disable-next-line no-unsafe-call -- the compiled inline script
 	run(storage, () => ({ matches: prefersDark }), page);
+
 	return { isDark: classes.has("dark"), colorScheme: style.colorScheme };
 };
 
@@ -52,12 +64,16 @@ describe("THEME_SCRIPT", () => {
 	});
 
 	test("follows the system for a stored system or unknown value", () => {
-		expect(runScript({ stored: "system", prefersDark: true }).isDark).toBe(true);
+		expect(runScript({ stored: "system", prefersDark: true }).isDark).toBe(
+			true
+		);
 		expect(runScript({ stored: "blue", prefersDark: true }).isDark).toBe(true);
 	});
 
 	test("follows the system when storage is blocked", () => {
-		expect(runScript({ prefersDark: true, isStorageBlocked: true }).isDark).toBe(true);
+		expect(
+			runScript({ prefersDark: true, isStorageBlocked: true }).isDark
+		).toBe(true);
 	});
 
 	test("cannot close its own script tag", () => {

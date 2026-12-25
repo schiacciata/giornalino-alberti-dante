@@ -6,6 +6,7 @@ import { THEME_STORAGE_KEY } from "./theme-storage-key";
 export const readThemeMode = (): ThemeMode | undefined => {
 	try {
 		const stored = localStorage.getItem(THEME_STORAGE_KEY);
+
 		return themeModeSchema.catch("system").parse(stored);
 	} catch {
 		return undefined;
