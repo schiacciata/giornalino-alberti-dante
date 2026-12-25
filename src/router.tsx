@@ -12,6 +12,7 @@ export const getRouter = () =>
 		defaultNotFoundComponent: NotFound,
 		defaultErrorComponent: ErrorScreen,
 		scrollRestoration: true,
+		defaultViewTransition: true,
 	});
 
 declare module "@tanstack/react-router" {

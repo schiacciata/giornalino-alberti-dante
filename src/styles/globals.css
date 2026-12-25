@@ -1,10 +1,11 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "@fontsource-variable/newsreader";
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-	--background: oklch(1 0 0);
+	--background: oklch(0.985 0.006 85);
 	--foreground: oklch(0.145 0 0);
 	--card: oklch(1 0 0);
 	--card-foreground: oklch(0.145 0 0);
@@ -23,6 +24,8 @@
 	--input: oklch(0.922 0 0);
 	--ring: oklch(0.708 0 0);
 	--radius: 0.625rem;
+	--brand: oklch(0.52 0.19 27);
+	--dot: oklch(0 0 0 / 13%);
 }
 
 .dark {
@@ -44,6 +47,8 @@
 	--border: oklch(1 0 0 / 10%);
 	--input: oklch(1 0 0 / 15%);
 	--ring: oklch(0.556 0 0);
+	--brand: oklch(0.72 0.17 27);
+	--dot: oklch(1 0 0 / 13%);
 }
 
 @theme inline {
@@ -65,6 +70,8 @@
 	--color-border: var(--border);
 	--color-input: var(--input);
 	--color-ring: var(--ring);
+	--color-brand: var(--brand);
+	--font-serif: "Newsreader Variable", Georgia, serif;
 	--radius-sm: calc(var(--radius) - 4px);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-lg: var(--radius);
@@ -77,5 +84,15 @@
 	}
 	body {
 		@apply bg-background text-foreground antialiased;
+	}
+	/* The dotted paper of the old site, fading out down the page. */
+	body::before {
+		content: "";
+		position: fixed;
+		inset: 0;
+		z-index: -1;
+		background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+		background-size: 16px 16px;
+		mask-image: linear-gradient(to bottom, black, transparent 75%);
 	}
 }
