@@ -6,5 +6,6 @@ import { formatIssueTitle } from "./format-issue-title";
 
 export const useIssueTitle = (issue: Issue): string => {
 	const { i18n } = useTranslation();
+
 	return formatIssueTitle(issue, i18n.resolvedLanguage ?? "it");
 };

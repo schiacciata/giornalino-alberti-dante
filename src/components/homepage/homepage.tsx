@@ -12,12 +12,12 @@ export const Homepage = () => {
 	const issues = getLatestIssues(SITE.homeMaxIssues);
 
 	return (
-		<section className="mx-auto flex w-full max-w-5xl flex-col items-start gap-6 px-4 py-6 md:py-10">
+		<section className="flex w-full flex-col items-start gap-6">
 			<div className="flex max-w-2xl flex-col gap-2">
 				<h1 className="text-3xl leading-tight font-extrabold tracking-tighter md:text-4xl">
 					{t("welcome")}
 				</h1>
-				<p className="text-lg text-muted-foreground">{t("description")}</p>
+				<p className="text-muted-foreground text-lg">{t("description")}</p>
 			</div>
 			{issues.length > 0 ? (
 				<IssueGrid issues={issues} />
