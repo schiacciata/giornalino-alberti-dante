@@ -1,3 +1,10 @@
-// STUB: to be implemented by its owner.
+import { useTranslation } from "react-i18next";
+
 import type { Issue } from "@/types/issue";
-export const useIssueTitle = (issue: Issue): string => issue.slug;
+
+import { formatIssueTitle } from "./format-issue-title";
+
+export const useIssueTitle = (issue: Issue): string => {
+	const { i18n } = useTranslation();
+	return formatIssueTitle(issue, i18n.resolvedLanguage ?? "it");
+};
