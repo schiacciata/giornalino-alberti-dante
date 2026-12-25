@@ -13,14 +13,15 @@ export default defineConfig({
 		issuesPlugin(),
 		tailwindcss(),
 		tanstackStart({
-			pages: [
-				{ path: "/" },
-				// Emitted as dist/client/404.html for Workers' `not_found_handling: "404-page"`.
-				{
-					path: "/404",
-					prerender: { autoSubfolderIndex: false, crawlLinks: false },
-				},
-			],
+			// An empty shell, emitted as dist/client/404.html for Workers'
+			// `not_found_handling: "404-page"`. It has no route content, so any
+			// unknown URL hydrates it without a mismatch.
+			spa: {
+				enabled: true,
+				// Its own path (caught by src/routes/$.tsx), so no page is replaced.
+				maskPath: "/404",
+				prerender: { outputPath: "/404", crawlLinks: false },
+			},
 			prerender: { enabled: true, crawlLinks: true },
 		}),
 		react(),
