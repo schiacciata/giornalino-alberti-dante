@@ -23,7 +23,9 @@ export const ArchiveYear = ({ year }: { year: number }) => {
 				<ArrowLeftIcon aria-hidden className="size-4" />
 				{t("back")}
 			</Link>
-			<h1 className="text-3xl font-bold">{t("yearTitle", { year })}</h1>
+			<h1 className="border-foreground border-b-4 border-double pb-6 font-serif text-4xl font-bold sm:text-5xl">
+				{t("yearTitle", { year })}
+			</h1>
 			<IssueGrid issues={issues} />
 		</div>
 	);

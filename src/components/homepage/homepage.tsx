@@ -1,33 +1,25 @@
-import { Link } from "@tanstack/react-router";
-import { ChevronRightIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { IssueGrid } from "@/components/issue/issue-grid";
-import { buttonVariants } from "@/components/ui/button";
 import { SITE } from "@/config/site";
 import { getLatestIssues } from "@/lib/issues/get-latest-issues";
 
+import { LatestIssue } from "./latest-issue";
+import { Masthead } from "./masthead";
+import { RecentIssues } from "./recent-issues";
+
 export const Homepage = () => {
 	const { t } = useTranslation("home");
-	const issues = getLatestIssues(SITE.homeMaxIssues);
+	const [latest, ...recent] = getLatestIssues(SITE.homeMaxIssues);
 
 	return (
-		<section className="flex w-full flex-col items-start gap-6">
-			<div className="flex max-w-2xl flex-col gap-2">
-				<h1 className="text-3xl leading-tight font-extrabold tracking-tighter md:text-4xl">
-					{t("welcome")}
-				</h1>
-				<p className="text-muted-foreground text-lg">{t("description")}</p>
-			</div>
-			{issues.length > 0 ? (
-				<IssueGrid issues={issues} />
+		<div className="flex flex-col gap-12">
+			<Masthead />
+			{latest ? (
+				<LatestIssue issue={latest} />
 			) : (
-				<p className="text-muted-foreground">{t("empty")}</p>
+				<p className="text-muted-foreground text-center">{t("empty")}</p>
 			)}
-			<Link className={buttonVariants({ variant: "link" })} to="/archive">
-				{t("browseArchive")}
-				<ChevronRightIcon aria-hidden="true" />
-			</Link>
-		</section>
+			{recent.length > 0 ? <RecentIssues issues={recent} /> : null}
+		</div>
 	);
 };

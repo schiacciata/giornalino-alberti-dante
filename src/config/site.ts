@@ -3,5 +3,6 @@ export const SITE = {
 	description: "Il giornalino scolastico Alberti Dante: leggi tutti i numeri.",
 	repository: "schiacciata/giornalino-alberti-dante",
 	branch: "master",
-	homeMaxIssues: 6,
+	// The latest issue plus one full row of four.
+	homeMaxIssues: 5,
 } as const;
