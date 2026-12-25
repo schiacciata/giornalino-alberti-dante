@@ -11,7 +11,14 @@ export default defineConfig({
 	plugins: [
 		issuesPlugin(),
 		tailwindcss(),
-		tanstackStart({ prerender: { enabled: true, crawlLinks: true } }),
+		tanstackStart({
+			pages: [
+				{ path: "/" },
+				// Emitted as dist/client/404.html for Workers' `not_found_handling: "404-page"`.
+				{ path: "/404", prerender: { autoSubfolderIndex: false, crawlLinks: false } },
+			],
+			prerender: { enabled: true, crawlLinks: true },
+		}),
 		react(),
 	],
 });
