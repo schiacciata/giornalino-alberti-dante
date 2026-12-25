@@ -1,3 +1,6 @@
-// STUB: to be implemented by its owner.
+import { issues } from "virtual:issues";
+
 import type { Issue } from "@/types/issue";
-export const ISSUES: Issue[] = [];
+
+/** Every published issue, newest first. */
+export const ISSUES: Issue[] = issues;

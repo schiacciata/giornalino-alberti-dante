@@ -1,3 +1,6 @@
-// STUB: to be implemented by its owner.
 import type { Issue } from "@/types/issue";
-export const getLatestIssues = (_count: number): Issue[] => [];
+
+import { ISSUES } from "./issues";
+import { selectLatestIssues } from "./select-latest-issues";
+
+export const getLatestIssues = (count: number): Issue[] => selectLatestIssues(ISSUES, count);

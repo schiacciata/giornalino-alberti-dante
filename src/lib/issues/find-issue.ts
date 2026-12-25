@@ -1,3 +1,7 @@
-// STUB: to be implemented by its owner.
 import type { Issue } from "@/types/issue";
-export const findIssue = (_year: number, _slug: string): Issue | undefined => undefined;
+
+import { ISSUES } from "./issues";
+import { selectIssue } from "./select-issue";
+
+export const findIssue = (year: number, slug: string): Issue | undefined =>
+	selectIssue(ISSUES, year, slug);
