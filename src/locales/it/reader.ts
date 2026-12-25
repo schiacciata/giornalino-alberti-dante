@@ -1,4 +1,8 @@
 export const reader = {
+	backToYear: "Numeri del {{year}}",
+	older: "Numero precedente",
+	newer: "Numero successivo",
+	otherIssues: "Altri numeri",
 	download: "Scarica il PDF",
 	loading: "Caricamento del giornalino…",
 	loadingProgress: "Caricamento del giornalino… {{percent}}%",
