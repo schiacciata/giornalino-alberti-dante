@@ -8,8 +8,15 @@ export const ArchiveYearSection = ({ year, issues }: IssueYear) => {
 	const headingId = useId();
 
 	return (
-		<section aria-labelledby={headingId} className="flex flex-col gap-4">
-			<h2 className="text-2xl font-semibold" id={headingId}>
+		<section
+			aria-labelledby={headingId}
+			className="flex scroll-mt-24 flex-col gap-6"
+			id={`year-${year}`}
+		>
+			<h2
+				className="border-b pb-2 font-serif text-3xl font-semibold"
+				id={headingId}
+			>
 				<Link
 					className="underline-offset-4 hover:underline"
 					params={{ year: String(year) }}

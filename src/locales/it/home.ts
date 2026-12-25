@@ -3,6 +3,8 @@ export const home = {
 	description:
 		"Leggi gli ultimi numeri del giornalino scolastico Alberti Dante.",
 	empty: "Non ci sono ancora numeri pubblicati.",
+	latest: "L'ultimo numero",
+	recent: "Numeri precedenti",
 	readIssue: "Leggi il numero",
 	welcome: "Benvenuti!",
 } as const;
