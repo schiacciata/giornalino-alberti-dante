@@ -1,8 +1,42 @@
+import { join, resolve, sep } from "node:path";
 import type { Plugin } from "vite";
 
-// STUB: owned by the issues agent.
-export const issuesPlugin = (): Plugin => ({
-	name: "issues",
-	resolveId: (id) => (id === "virtual:issues" ? "\0virtual:issues" : null),
-	load: (id) => (id === "\0virtual:issues" ? "export const issues = [];" : null),
-});
+import { scanIssues } from "./issues/scan-issues.ts";
+
+const MODULE_ID = "virtual:issues";
+const RESOLVED_ID = `\0${MODULE_ID}`;
+
+/** Lists `pdfs/` at build time as `virtual:issues`. The PDFs themselves are never bundled. */
+export const issuesPlugin = (): Plugin => {
+	let root = process.cwd();
+
+	return {
+		name: "issues",
+		configResolved: (config) => {
+			({ root } = config);
+		},
+		resolveId: (id) => (id === MODULE_ID ? RESOLVED_ID : null),
+		async load(id) {
+			if (id !== RESOLVED_ID) {
+				return null;
+			}
+
+			const issues = await scanIssues(root);
+
+			return `export const issues = ${JSON.stringify(issues)};`;
+		},
+		// In dev, rebuild the list when a PDF is added, removed or renamed.
+		hotUpdate({ file, type }) {
+			if (type === "update" || !resolve(file).startsWith(join(root, "pdfs") + sep)) {
+				return;
+			}
+
+			const module = this.environment.moduleGraph.getModuleById(RESOLVED_ID);
+
+			if (module) {
+				this.environment.moduleGraph.invalidateModule(module);
+				this.environment.hot.send({ type: "full-reload" });
+			}
+		},
+	};
+};
