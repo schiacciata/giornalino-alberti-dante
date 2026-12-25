@@ -12,7 +12,7 @@ TanStack Start (static prerender) on Vite, React, TypeScript, Tailwind CSS v4, s
 
 ## Content
 
-- Issues are the files `pdfs/<year>/<mese>_<year>.pdf`, for example `pdfs/2026/gennaio_2026.pdf`. Publishing an issue means adding the file and pushing: the site lists the folder at build time.
+- Issues are the files `pdfs/<year>/<mese>_<year>.pdf`, for example `pdfs/2026/gennaio_2026.pdf`. Publishing an issue means adding the file, pushing it to `master` and redeploying (`bun run deploy`): the site lists the folder at build time.
 - The PDFs are not part of the build output. They are served by GitHub: `https://raw.githubusercontent.com/schiacciata/giornalino-alberti-dante/refs/heads/master/pdfs/<year>/<file>.pdf`.
 
 ## Rules
