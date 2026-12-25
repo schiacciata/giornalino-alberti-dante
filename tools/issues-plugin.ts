@@ -1,4 +1,5 @@
-import { join, resolve, sep } from "node:path";
+import path from "node:path";
+
 import type { Plugin } from "vite";
 
 import { scanIssues } from "./issues/scan-issues.ts";
@@ -27,7 +28,10 @@ export const issuesPlugin = (): Plugin => {
 		},
 		// In dev, rebuild the list when a PDF is added, removed or renamed.
 		hotUpdate({ file, type }) {
-			if (type === "update" || !resolve(file).startsWith(join(root, "pdfs") + sep)) {
+			if (
+				type === "update" ||
+				!path.resolve(file).startsWith(path.join(root, "pdfs") + path.sep)
+			) {
 				return;
 			}
 

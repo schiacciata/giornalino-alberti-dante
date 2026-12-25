@@ -1,4 +1,4 @@
-export type Issue = {
+export interface Issue {
 	year: number;
 	/** 1-12 */
 	month: number;
@@ -8,4 +8,4 @@ export type Issue = {
 	path: string;
 	/** Raw GitHub URL of the PDF. */
 	url: string;
-};
+}
