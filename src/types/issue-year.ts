@@ -1,6 +1,6 @@
 import type { Issue } from "./issue";
 
-export type IssueYear = {
+export interface IssueYear {
 	year: number;
 	issues: Issue[];
-};
+}
