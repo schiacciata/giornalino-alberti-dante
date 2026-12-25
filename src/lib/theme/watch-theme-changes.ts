@@ -5,6 +5,7 @@ export const watchThemeChanges = (onChange: () => void): (() => void) => {
 	const query = window.matchMedia(DARK_SCHEME_QUERY);
 	query.addEventListener("change", onChange);
 	window.addEventListener("storage", onChange);
+
 	return () => {
 		query.removeEventListener("change", onChange);
 		window.removeEventListener("storage", onChange);

@@ -10,12 +10,13 @@ export const useThemeMode = () => {
 			mode: state.mode,
 			setMode: state.setMode,
 			syncMode: state.syncMode,
-		})),
+		}))
 	);
 
 	// Storage is read after hydration, so the first client render matches the prerender.
 	useEffect(() => {
 		syncMode();
+
 		return watchThemeChanges(syncMode);
 	}, [syncMode]);
 
