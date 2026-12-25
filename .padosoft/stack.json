@@ -1,0 +1,18 @@
+{
+	"$schema": "../node_modules/@padosoft/cli/schema/stack-manifest.json",
+	"stacks": [
+		"web"
+	],
+	"choices": {
+		"icons": "lucide",
+		"lint": "ultracite",
+		"validation": "zod",
+		"forms": "tanstack-form",
+		"framework": "tanstack-start",
+		"ui": "shadcn"
+	},
+	"features": [],
+	"applied": [
+		"ts-base/2026.12-bun-only"
+	]
+}
