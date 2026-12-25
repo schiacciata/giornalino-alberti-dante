@@ -18,7 +18,10 @@ export const SiteFooter = () => {
 					target="_blank"
 				>
 					{t("footer.builtWith")}
-					<HeartIcon aria-hidden="true" className="fill-red-500 text-red-500" />
+					<HeartIcon
+						aria-hidden="true"
+						className="fill-destructive text-destructive"
+					/>
 					<span className="sr-only">{t("footer.love")}</span>
 				</a>
 			</div>

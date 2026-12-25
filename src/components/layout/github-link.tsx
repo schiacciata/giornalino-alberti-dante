@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { buttonVariants } from "@/components/ui/button";
 import { LINKS } from "@/config/links";
+
 import { GithubIcon } from "./github-icon";
 
 export const GithubLink = () => {

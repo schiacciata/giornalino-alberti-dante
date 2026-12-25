@@ -10,7 +10,11 @@ export const HeaderNav = () => {
 		<nav aria-label={t("nav.label")}>
 			<ul className="flex gap-6">
 				<li>
-					<Link activeOptions={{ exact: true }} className={NAV_LINK_CLASS_NAME} to="/">
+					<Link
+						activeOptions={{ exact: true }}
+						className={NAV_LINK_CLASS_NAME}
+						to="/"
+					>
 						{t("nav.home")}
 					</Link>
 				</li>
