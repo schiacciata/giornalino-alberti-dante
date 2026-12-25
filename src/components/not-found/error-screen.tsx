@@ -4,6 +4,7 @@ import { useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
 import { logger } from "@/lib/logger";
+
 import { HomeLink } from "./home-link";
 import { StatusMessage } from "./status-message";
 import { useNotFoundTexts } from "./use-not-found-texts";
@@ -16,7 +17,10 @@ export const ErrorScreen = ({ error, reset }: ErrorComponentProps) => {
 	}, [error]);
 
 	return (
-		<StatusMessage title={texts.errorTitle} description={texts.errorDescription}>
+		<StatusMessage
+			title={texts.errorTitle}
+			description={texts.errorDescription}
+		>
 			<Button onClick={reset}>
 				<RotateCcwIcon />
 				{texts.retry}

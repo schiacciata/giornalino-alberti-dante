@@ -6,7 +6,10 @@ export const NotFound = () => {
 	const texts = useNotFoundTexts();
 
 	return (
-		<StatusMessage title={texts.notFoundTitle} description={texts.notFoundDescription}>
+		<StatusMessage
+			title={texts.notFoundTitle}
+			description={texts.notFoundDescription}
+		>
 			<HomeLink />
 		</StatusMessage>
 	);

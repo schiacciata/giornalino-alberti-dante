@@ -9,7 +9,8 @@ export const NOT_FOUND_TEXTS = {
 	},
 	en: {
 		notFoundTitle: "Page not found",
-		notFoundDescription: "The page you are looking for does not exist or has moved.",
+		notFoundDescription:
+			"The page you are looking for does not exist or has moved.",
 		errorTitle: "Something went wrong",
 		errorDescription: "The page could not be displayed.",
 		retry: "Try again",
