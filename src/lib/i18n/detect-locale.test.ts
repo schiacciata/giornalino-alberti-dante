@@ -9,8 +9,12 @@ describe("detectLocale", () => {
 	});
 
 	test("uses the first supported browser language", () => {
-		expect(detectLocale({ stored: null, languages: ["fr-FR", "en-GB", "it"] })).toBe("en");
-		expect(detectLocale({ stored: null, languages: ["IT-it", "en"] })).toBe("it");
+		expect(
+			detectLocale({ stored: null, languages: ["fr-FR", "en-GB", "it"] })
+		).toBe("en");
+		expect(detectLocale({ stored: null, languages: ["IT-it", "en"] })).toBe(
+			"it"
+		);
 	});
 
 	test("ignores a stored value that is not a supported locale", () => {
@@ -19,6 +23,8 @@ describe("detectLocale", () => {
 
 	test("falls back to Italian", () => {
 		expect(detectLocale({ stored: undefined, languages: [] })).toBe("it");
-		expect(detectLocale({ stored: null, languages: ["fr", "de-DE"] })).toBe("it");
+		expect(detectLocale({ stored: null, languages: ["fr", "de-DE"] })).toBe(
+			"it"
+		);
 	});
 });

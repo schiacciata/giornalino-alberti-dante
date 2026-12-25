@@ -24,14 +24,24 @@ export const LocaleSwitcher = () => {
 	return (
 		<DropdownMenu>
 			<DropdownMenuTrigger
-				render={<Button variant="ghost" size="icon" aria-label={t("locale.toggle")} />}
+				render={
+					<Button variant="ghost" size="icon" aria-label={t("locale.toggle")} />
+				}
 			>
 				<LanguagesIcon aria-hidden />
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="end" className="w-auto">
-				<DropdownMenuRadioGroup value={i18n.resolvedLanguage} onValueChange={selectLocale}>
+				<DropdownMenuRadioGroup
+					value={i18n.resolvedLanguage}
+					onValueChange={selectLocale}
+				>
 					{LOCALES.map((locale) => (
-						<DropdownMenuRadioItem key={locale} value={locale} lang={locale} closeOnClick>
+						<DropdownMenuRadioItem
+							key={locale}
+							value={locale}
+							lang={locale}
+							closeOnClick
+						>
 							{t(`locale.${locale}`)}
 						</DropdownMenuRadioItem>
 					))}

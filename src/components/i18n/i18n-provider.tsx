@@ -7,6 +7,7 @@ import { detectLocale } from "@/lib/i18n/detect-locale";
 import { readStoredLocale } from "@/lib/i18n/read-stored-locale";
 
 export const I18nProvider = ({ children }: { children: ReactNode }) => {
+	// oxlint-disable-next-line react/hook-use-state -- the instance is created once and never replaced
 	const [i18n] = useState(createI18n);
 
 	// The page is prerendered in Italian: the visitor's language is applied only
@@ -15,11 +16,18 @@ export const I18nProvider = ({ children }: { children: ReactNode }) => {
 		const syncDocumentLanguage = (language: string) => {
 			document.documentElement.lang = language;
 		};
+
 		i18n.on("languageChanged", syncDocumentLanguage);
 		void i18n.changeLanguage(
-			detectLocale({ stored: readStoredLocale(), languages: navigator.languages }),
+			detectLocale({
+				stored: readStoredLocale(),
+				languages: navigator.languages,
+			})
 		);
-		return () => i18n.off("languageChanged", syncDocumentLanguage);
+
+		return () => {
+			i18n.off("languageChanged", syncDocumentLanguage);
+		};
 	}, [i18n]);
 
 	return <I18nextProvider i18n={i18n}>{children}</I18nextProvider>;

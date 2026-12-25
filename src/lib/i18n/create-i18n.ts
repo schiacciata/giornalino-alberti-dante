@@ -17,5 +17,6 @@ export const createI18n = () => {
 		initAsync: false,
 		interpolation: { escapeValue: false },
 	});
+
 	return i18n;
 };
