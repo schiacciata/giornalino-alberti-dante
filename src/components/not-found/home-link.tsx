@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { HouseIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+
 import { useNotFoundTexts } from "./use-not-found-texts";
 
 export const HomeLink = () => {

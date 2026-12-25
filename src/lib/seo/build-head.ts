@@ -2,8 +2,16 @@ import { SITE } from "@/config/site";
 
 const THEME_COLOR = "#ffffff";
 
-export const buildHead = ({ title, description }: { title?: string; description?: string }) => {
-	const fullTitle = title ? `${title} | ${SITE.title}` : SITE.title;
+export const buildHead = ({
+	title,
+	description,
+}: {
+	title?: string;
+	description?: string;
+}) => {
+	const fullTitle =
+		title === undefined ? SITE.title : `${title} | ${SITE.title}`;
+
 	const summary = description ?? SITE.description;
 
 	return {

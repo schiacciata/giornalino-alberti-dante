@@ -2,6 +2,7 @@ import { createRouter } from "@tanstack/react-router";
 
 import { ErrorScreen } from "@/components/not-found/error-screen";
 import { NotFound } from "@/components/not-found/not-found";
+
 import { routeTree } from "./routeTree.gen";
 
 export const getRouter = () =>
