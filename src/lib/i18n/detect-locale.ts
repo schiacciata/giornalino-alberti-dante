@@ -9,13 +9,22 @@ interface LocalePreferences {
 	languages: readonly string[];
 }
 
-export const detectLocale = ({ stored, languages }: LocalePreferences): Locale => {
-	const candidates = [stored, ...languages.map((tag) => tag.split("-")[0]?.toLowerCase())];
+export const detectLocale = ({
+	stored,
+	languages,
+}: LocalePreferences): Locale => {
+	const candidates = [
+		stored,
+		...languages.map((tag) => tag.split("-")[0]?.toLowerCase()),
+	];
+
 	for (const candidate of candidates) {
 		const parsed = localeSchema.safeParse(candidate);
+
 		if (parsed.success) {
 			return parsed.data;
 		}
 	}
+
 	return DEFAULT_LOCALE;
 };

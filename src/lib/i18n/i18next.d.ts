@@ -1,5 +1,4 @@
 import "i18next";
-
 import type { DEFAULT_NAMESPACE } from "./default-namespace";
 import type { resources } from "./resources";
 
