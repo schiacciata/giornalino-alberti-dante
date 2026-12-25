@@ -14,6 +14,8 @@ export const PdfPage = ({ page, width, onRetry }: PdfPageProps) => {
 
 	return (
 		<Page
+			className="motion-safe:animate-in motion-safe:fade-in"
+			key={page}
 			error={<PdfError onRetry={onRetry} />}
 			loading={<p className="py-12 text-center text-sm">{t("loadingPage")}</p>}
 			pageNumber={page}

@@ -12,6 +12,7 @@ import { PageSwitcher } from "./page-switcher";
 import { PdfError } from "./pdf-error";
 import { PdfLoading } from "./pdf-loading";
 import { PdfPage } from "./pdf-page";
+import { ReadingProgress } from "./reading-progress";
 import { useElementWidth } from "./use-element-width";
 import { usePageNavigation } from "./use-page-navigation";
 
@@ -41,9 +42,7 @@ export const PdfDocument = ({
 
 	return (
 		<div className="flex flex-col gap-4" ref={ref}>
-			{pageCount > 0 && (
-				<PageSwitcher onStep={goBy} page={page} pageCount={pageCount} />
-			)}
+			{pageCount > 0 && <ReadingProgress page={page} pageCount={pageCount} />}
 			<Document
 				error={<PdfError onRetry={onRetry} />}
 				externalLinkTarget="_blank"
@@ -65,7 +64,9 @@ export const PdfDocument = ({
 				)}
 			</Document>
 			{pageCount > 0 && (
-				<PageSwitcher onStep={goBy} page={page} pageCount={pageCount} />
+				<div className="bg-background/90 sticky bottom-4 z-30 self-center rounded-full border px-2 py-1 shadow-lg backdrop-blur">
+					<PageSwitcher onStep={goBy} page={page} pageCount={pageCount} />
+				</div>
 			)}
 		</div>
 	);
