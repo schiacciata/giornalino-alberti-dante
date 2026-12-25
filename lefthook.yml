@@ -1,0 +1,14 @@
+# Hooks are installed only by an explicit `bunx lefthook install`.
+no_auto_install: true
+
+pre-commit:
+  jobs:
+    - name: ultracite
+      glob: "*.{js,jsx,ts,tsx,mjs,cjs,json,jsonc,css}"
+      exclude:
+        - "src/routeTree.gen.ts"
+        - "src/components/ui/**"
+        - "patches/**"
+        - ".padosoft/**"
+      run: bunx ultracite fix {staged_files}
+      stage_fixed: true
