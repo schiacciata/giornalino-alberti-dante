@@ -1,1 +1,7 @@
-export const home = {} as const;
+export const home = {
+	browseArchive: "Browse the archive",
+	description: "Read the latest issues of the Alberti Dante school newspaper.",
+	empty: "No issues have been published yet.",
+	readIssue: "Read the issue",
+	welcome: "Welcome!",
+} as const;
