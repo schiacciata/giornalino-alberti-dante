@@ -1,3 +1,6 @@
-// STUB: to be implemented by its owner.
 import type { Issue } from "@/types/issue";
-export const getIssuesByYear = (_year: number): Issue[] => [];
+
+import { ISSUES } from "./issues";
+import { selectIssuesByYear } from "./select-issues-by-year";
+
+export const getIssuesByYear = (year: number): Issue[] => selectIssuesByYear(ISSUES, year);
