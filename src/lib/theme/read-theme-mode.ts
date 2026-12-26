@@ -7,7 +7,9 @@ export const readThemeMode = (): ThemeMode | undefined => {
 	try {
 		const stored = localStorage.getItem(THEME_STORAGE_KEY);
 
-		return themeModeSchema.catch("system").parse(stored);
+		const parsed = themeModeSchema.safeParse(stored);
+
+		return parsed.success ? parsed.data : "system";
 	} catch {
 		return undefined;
 	}
