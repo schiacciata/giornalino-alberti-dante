@@ -1,6 +1,7 @@
 import { HeartIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import { InstituteBlock } from "@/components/institute/institute-block";
 import { LINKS } from "@/config/links";
 import { SITE } from "@/config/site";
 
@@ -16,6 +17,7 @@ export const SiteFooter = () => {
 				<p className="text-muted-foreground font-serif italic">
 					{t("footer.tagline")}
 				</p>
+				<InstituteBlock />
 				<FooterLinks />
 				<a
 					className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-xs"
