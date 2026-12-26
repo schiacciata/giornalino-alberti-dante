@@ -1,24 +1,8 @@
-import links from "./links";
-
-export default {
+export const SITE = {
 	title: "Giornalino Alberti Dante",
-	description: "📚",
-	homeMaxPosts: 5,
-	authors: [
-		{
-			name: "PADO",
-			url: "https://github.com/47PADO47/",
-		},
-	],
-	themeColor: "#FFFFFF",
-	twitter: {
-		creator: "@47PADO47",
-		creatorId: "1405990923708813314",
-	},
-	navbar: [
-		{
-			title: "GitHub",
-			href: links.github,
-		},
-	],
+	description: "Il giornalino scolastico Alberti Dante: leggi tutti i numeri.",
+	repository: "schiacciata/giornalino-alberti-dante",
+	branch: "master",
+	// The latest issue plus one full row of four.
+	homeMaxIssues: 5,
 } as const;

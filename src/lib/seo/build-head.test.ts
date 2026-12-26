@@ -1,0 +1,39 @@
+import { describe, expect, test } from "bun:test";
+
+import { SITE } from "@/config/site";
+
+import { buildHead } from "./build-head";
+
+describe("buildHead", () => {
+	test("suffixes the page title with the site title", () => {
+		const { meta } = buildHead({
+			title: "Archivio",
+			description: "Tutti i numeri",
+		});
+
+		const title = `Archivio | ${SITE.title}`;
+
+		expect(meta).toContainEqual({ title });
+		expect(meta).toContainEqual({ property: "og:title", content: title });
+		expect(meta).toContainEqual({ name: "twitter:title", content: title });
+		expect(meta).toContainEqual({
+			name: "description",
+			content: "Tutti i numeri",
+		});
+		expect(meta).toContainEqual({
+			property: "og:description",
+			content: "Tutti i numeri",
+		});
+	});
+
+	test("falls back to the site title and description", () => {
+		const { meta } = buildHead({});
+
+		expect(meta).toContainEqual({ title: SITE.title });
+		expect(meta).toContainEqual({
+			name: "description",
+			content: SITE.description,
+		});
+		expect(meta).toContainEqual({ name: "theme-color", content: "#ffffff" });
+	});
+});

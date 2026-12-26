@@ -1,6 +1,5 @@
-import github from "./github";
+import { SITE } from "@/config/site";
 
-export default {
-	github: `https://github.com/${github.repo}`,
-	instagram: "https://instagram.com/_ppado",
+export const LINKS = {
+	github: `https://github.com/${SITE.repository}`,
 } as const;
