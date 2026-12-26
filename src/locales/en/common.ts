@@ -18,6 +18,7 @@ export const common = {
 	},
 	github: "Source code on GitHub",
 	footer: {
+		tagline: "The school newspaper, issue after issue.",
 		builtWith: "Built with",
 		love: "love",
 	},

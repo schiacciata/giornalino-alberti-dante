@@ -16,14 +16,14 @@ export const SiteHeader = () => {
 	return (
 		<header
 			className={cn(
-				"motion-safe:animate-in motion-safe:slide-in-from-top sticky top-0 z-40 border-b transition-colors motion-safe:duration-500",
+				"motion-safe:animate-in motion-safe:slide-in-from-top border-t-brand sticky top-0 z-40 border-t-4 border-b transition-colors motion-safe:duration-500",
 				scrolled ? "bg-background/80 backdrop-blur-xl" : "border-transparent"
 			)}
 		>
 			<div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-3 px-4 pt-2 sm:flex-nowrap sm:gap-x-6 sm:pt-0">
 				<Link className="flex items-center gap-2" to="/">
 					<BookCopyIcon aria-hidden="true" className="text-brand size-5" />
-					<span className="font-serif text-base font-semibold whitespace-nowrap sm:text-lg">
+					<span className="font-serif text-base font-bold whitespace-nowrap italic sm:text-xl">
 						{SITE.title}
 					</span>
 				</Link>

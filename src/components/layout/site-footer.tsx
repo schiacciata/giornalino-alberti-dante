@@ -1,18 +1,24 @@
-import { cn } from "cn";
 import { HeartIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { buttonVariants } from "@/components/ui/button";
 import { LINKS } from "@/config/links";
+import { SITE } from "@/config/site";
+
+import { FooterLinks } from "./footer-links";
 
 export const SiteFooter = () => {
 	const { t } = useTranslation("common");
 
 	return (
-		<footer className="border-t">
-			<div className="mx-auto flex w-full max-w-5xl justify-center px-4 py-8">
+		<footer className="mx-auto mt-12 w-full max-w-5xl px-4">
+			<div className="border-foreground flex flex-col items-center gap-4 border-t-4 border-double py-10 text-center">
+				<p className="font-serif text-2xl font-bold">{SITE.title}</p>
+				<p className="text-muted-foreground font-serif italic">
+					{t("footer.tagline")}
+				</p>
+				<FooterLinks />
 				<a
-					className={cn(buttonVariants({ variant: "link" }))}
+					className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-xs"
 					href={LINKS.github}
 					rel="noreferrer"
 					target="_blank"
@@ -20,7 +26,7 @@ export const SiteFooter = () => {
 					{t("footer.builtWith")}
 					<HeartIcon
 						aria-hidden="true"
-						className="fill-destructive text-destructive"
+						className="fill-brand text-brand size-3"
 					/>
 					<span className="sr-only">{t("footer.love")}</span>
 				</a>
