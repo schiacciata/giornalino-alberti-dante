@@ -13,4 +13,9 @@ export const reader = {
 	previousPage: "Previous page",
 	nextPage: "Next page",
 	pageOf: "Page {{page}} of {{total}}",
+	pagesOf: "Pages {{first}}–{{last}} of {{total}}",
+	goToPage: "Go to page",
+	fullscreen: "Full screen",
+	exitFullscreen: "Exit full screen",
+	hint: "Drag or click a page to turn it",
 } as const;
