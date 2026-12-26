@@ -3,8 +3,11 @@ import { ArrowLeftIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { IssueGrid } from "@/components/issue/issue-grid";
+import { PageHeader } from "@/components/layout/page-header";
 import { NotFound } from "@/components/not-found/not-found";
 import { getIssuesByYear } from "@/lib/issues/get-issues-by-year";
+
+import { YearPager } from "./year-pager";
 
 export const ArchiveYear = ({ year }: { year: number }) => {
 	const { t } = useTranslation("archive");
@@ -15,7 +18,7 @@ export const ArchiveYear = ({ year }: { year: number }) => {
 	}
 
 	return (
-		<div className="flex flex-col gap-6">
+		<div className="flex flex-col gap-10">
 			<Link
 				className="text-muted-foreground hover:text-foreground inline-flex items-center gap-2 self-start text-sm"
 				to="/archive"
@@ -23,9 +26,12 @@ export const ArchiveYear = ({ year }: { year: number }) => {
 				<ArrowLeftIcon aria-hidden className="size-4" />
 				{t("back")}
 			</Link>
-			<h1 className="border-foreground border-b-4 border-double pb-6 font-serif text-4xl font-bold sm:text-5xl">
-				{t("yearTitle", { year })}
-			</h1>
+			<PageHeader
+				subtitle={t("issueCount", { count: issues.length })}
+				title={t("yearTitle", { year })}
+			>
+				<YearPager current={year} />
+			</PageHeader>
 			<IssueGrid issues={issues} />
 		</div>
 	);
