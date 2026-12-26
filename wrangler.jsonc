@@ -5,5 +5,7 @@
 	"assets": {
 		"directory": "dist/client",
 		"not_found_handling": "404-page",
+		// Canonical URLs have no trailing slash: serve them without a redirect.
+		"html_handling": "drop-trailing-slash",
 	},
 }

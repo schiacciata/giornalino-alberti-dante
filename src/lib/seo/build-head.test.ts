@@ -26,6 +26,14 @@ describe("buildHead", () => {
 		});
 	});
 
+	test("links the canonical URL of a page", () => {
+		const { links, meta } = buildHead({ path: "/archive" });
+		const url = `${SITE.url}/archive`;
+
+		expect(links).toContainEqual({ rel: "canonical", href: url });
+		expect(meta).toContainEqual({ property: "og:url", content: url });
+	});
+
 	test("falls back to the site title and description", () => {
 		const { meta } = buildHead({});
 

@@ -12,5 +12,15 @@ export const buildReaderHead = ({
 }) => {
 	const issue = findIssue(Number(year), slug);
 
-	return buildHead(issue ? { title: formatSlugTitle(issue.slug) } : {});
+	if (!issue) {
+		return buildHead({});
+	}
+
+	const title = formatSlugTitle(issue.slug);
+
+	return buildHead({
+		title,
+		description: `${title}: leggi online o scarica il PDF del Giornalino Alberti Dante, il giornalino scolastico dell'istituto Alberti-Dante di Firenze.`,
+		path: `/issues/${issue.year}/${issue.slug}`,
+	});
 };
