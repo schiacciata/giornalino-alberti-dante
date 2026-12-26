@@ -67,7 +67,10 @@ export const PdfDocument = ({
 		>
 			{pageCount > 0 && <ReadingProgress page={page} pageCount={pageCount} />}
 			{/* The desk the book lies on; a turning leaf may rise above it. */}
-			<div className="bg-muted/50 overflow-x-clip rounded-xl border p-2 sm:px-6 sm:py-3">
+			<div
+				className="overflow-x-clip rounded-lg border p-2 sm:px-6 sm:py-3"
+				data-desk
+			>
 				<div ref={ref}>
 					<Document
 						error={<PdfError onRetry={onRetry} />}
