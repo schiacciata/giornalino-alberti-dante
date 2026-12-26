@@ -15,17 +15,21 @@ export const ReaderIssue = ({ issue }: { issue: Issue }) => {
 
 	return (
 		<article className="-mt-4 flex w-full flex-col gap-3">
-			<header className="border-foreground flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b-4 border-double pb-2">
+			<header className="border-foreground grid grid-cols-2 items-center gap-x-4 gap-y-2 border-b-4 border-double pb-2 sm:grid-cols-3">
 				<Link
-					className="text-muted-foreground hover:text-foreground inline-flex items-center gap-2 text-sm"
+					className="text-muted-foreground hover:text-foreground inline-flex items-center gap-2 justify-self-start text-sm"
 					params={{ year: String(issue.year) }}
 					to="/archive/$year"
 				>
 					<ArrowLeftIcon aria-hidden="true" className="size-4" />
 					{t("backToYear", { year: issue.year })}
 				</Link>
-				<h1 className="font-serif text-2xl font-bold sm:text-3xl">{title}</h1>
-				<DownloadLink url={issue.url} />
+				<h1 className="order-first col-span-2 text-center font-serif text-3xl font-bold italic sm:order-none sm:col-span-1">
+					{title}
+				</h1>
+				<div className="justify-self-end">
+					<DownloadLink url={issue.url} />
+				</div>
 			</header>
 			<ClientPdfViewer slug={issue.slug} url={issue.url} />
 			<AdjacentIssues path={issue.path} />

@@ -21,7 +21,7 @@ export const AdjacentIssueLink = ({
 	return (
 		<Link
 			className={cn(
-				"group focus-visible:ring-ring/50 flex items-center gap-3 rounded-md outline-none focus-visible:ring-3",
+				"group bg-card hover:border-brand focus-visible:ring-ring/50 flex items-center gap-3 rounded-lg border p-3 transition-colors outline-none focus-visible:ring-3",
 				direction === "newer" && "ml-auto flex-row-reverse text-right"
 			)}
 			params={{ slug: issue.slug, year: String(issue.year) }}
