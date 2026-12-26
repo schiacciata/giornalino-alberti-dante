@@ -6,7 +6,7 @@ import { IssueCover } from "@/components/issue/issue-cover";
 import { PdfError } from "./pdf-error";
 
 // Sharper than this is invisible, and costs three canvases of memory.
-const MAX_PIXEL_RATIO = 2;
+const PIXEL_RATIO = Math.min(globalThis.devicePixelRatio || 1, 2);
 
 interface PdfPageProps {
 	page: number;
@@ -28,7 +28,7 @@ export const PdfPage = ({
 
 	return (
 		<Page
-			devicePixelRatio={Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO)}
+			devicePixelRatio={PIXEL_RATIO}
 			error={<PdfError onRetry={onRetry} />}
 			loading={
 				page === 1 ? (
