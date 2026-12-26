@@ -6,4 +6,8 @@ export const home = {
 	recent: "Earlier issues",
 	readIssue: "Read the issue",
 	welcome: "Welcome!",
+	issueCount_one: "{{count}} issue",
+	issueCount_other: "{{count}} issues",
+	years: "Every year",
+	openArchive: "Open the archive",
 } as const;

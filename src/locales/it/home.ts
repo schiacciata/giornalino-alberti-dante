@@ -7,4 +7,8 @@ export const home = {
 	recent: "Numeri precedenti",
 	readIssue: "Leggi il numero",
 	welcome: "Benvenuti!",
+	issueCount_one: "{{count}} numero",
+	issueCount_other: "{{count}} numeri",
+	years: "Tutte le annate",
+	openArchive: "Vai all'archivio",
 } as const;
