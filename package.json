@@ -5,8 +5,9 @@
 	"type": "module",
 	"scripts": {
 		"covers": "bun tools/covers/generate-covers.ts",
-		"dev": "bun run covers && vite dev",
-		"build": "bun run covers && vite build",
+		"llms": "bun tools/llms/generate-llms.ts",
+		"dev": "bun run covers && bun run llms && vite dev",
+		"build": "bun run covers && bun run llms && vite build",
 		"preview": "vite preview",
 		"typecheck": "tsc --noEmit",
 		"check": "ultracite check",

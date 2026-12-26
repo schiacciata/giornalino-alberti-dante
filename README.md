@@ -18,6 +18,10 @@ It is built with TanStack Start (prerendered), React, Tailwind CSS v4 and shadcn
 2. Commit it on a branch and merge it into `master`, where the site reads the PDFs from.
 3. [Deploy](#deploying) from an up-to-date `master`. The list of issues is generated at build time, so a new issue appears only after a new build.
 
+## School branding and discoverability
+
+The institute's name, address and logo are in `src/config/institute.ts` and `public/images/institute/`, taken from the [official website](https://www.iisalberti-dante.edu.it). The public address of the site is `SITE.url`: canonical links, the sitemap and `llms.txt` are built from it, and `public/robots.txt` repeats it.
+
 ## Development
 
 You need [bun](https://bun.sh) 1.5.0.
