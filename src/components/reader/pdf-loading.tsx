@@ -1,8 +1,14 @@
 import { useTranslation } from "react-i18next";
 
-import { Skeleton } from "@/components/ui/skeleton";
+import { IssueCover } from "@/components/issue/issue-cover";
 
-export const PdfLoading = ({ percent }: { percent?: number | undefined }) => {
+export const PdfLoading = ({
+	slug,
+	percent,
+}: {
+	slug: string;
+	percent?: number | undefined;
+}) => {
 	const { t } = useTranslation("reader");
 
 	return (
@@ -12,7 +18,8 @@ export const PdfLoading = ({ percent }: { percent?: number | undefined }) => {
 					? t("loading")
 					: t("loadingProgress", { percent })}
 			</p>
-			<Skeleton className="aspect-[210/297] w-full" />
+			{/* The front page is there at once, while the whole PDF downloads. */}
+			<IssueCover priority slug={slug} />
 		</output>
 	);
 };

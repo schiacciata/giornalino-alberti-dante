@@ -9,16 +9,22 @@ const LazyPdfViewer = lazy(async () => {
 	return { default: PdfViewer };
 });
 
-export const ClientPdfViewer = ({ url }: { url: string }) => {
+export const ClientPdfViewer = ({
+	url,
+	slug,
+}: {
+	url: string;
+	slug: string;
+}) => {
 	const isClient = useIsClient();
 
 	if (!isClient) {
-		return <PdfLoading />;
+		return <PdfLoading slug={slug} />;
 	}
 
 	return (
-		<Suspense fallback={<PdfLoading />}>
-			<LazyPdfViewer url={url} />
+		<Suspense fallback={<PdfLoading slug={slug} />}>
+			<LazyPdfViewer slug={slug} url={url} />
 		</Suspense>
 	);
 };
