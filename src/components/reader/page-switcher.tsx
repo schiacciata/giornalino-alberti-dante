@@ -3,46 +3,59 @@ import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
 
+import { PageSlider } from "./page-slider";
+
 interface PageSwitcherProps {
 	page: number;
 	pageCount: number;
-	onStep: (step: number) => void;
+	shown: number[];
+	canGoBack: boolean;
+	canGoForward: boolean;
+	onTurn: (step: number) => void;
+	onGoTo: (page: number) => void;
 }
 
 export const PageSwitcher = ({
 	page,
 	pageCount,
-	onStep,
+	shown,
+	canGoBack,
+	canGoForward,
+	onTurn,
+	onGoTo,
 }: PageSwitcherProps) => {
 	const { t } = useTranslation("reader");
+	const [first = page, last] = shown;
 
 	return (
 		<nav
 			aria-label={t("pagination")}
-			className="flex items-center justify-center gap-4"
+			className="flex flex-1 items-center gap-2"
 		>
 			<Button
 				aria-label={t("previousPage")}
-				disabled={page <= 1}
+				disabled={!canGoBack}
 				onClick={() => {
-					onStep(-1);
+					onTurn(-1);
 				}}
 				size="icon"
 				variant="outline"
 			>
 				<ChevronLeftIcon />
 			</Button>
-			<p
-				aria-live="polite"
-				className="min-w-32 text-center text-sm tabular-nums"
-			>
-				{t("pageOf", { page, total: pageCount })}
-			</p>
+			<div className="flex flex-1 flex-col items-center">
+				<PageSlider onChange={onGoTo} page={page} pageCount={pageCount} />
+				<p aria-live="polite" className="text-xs tabular-nums">
+					{last === undefined
+						? t("pageOf", { page: first, total: pageCount })
+						: t("pagesOf", { first, last, total: pageCount })}
+				</p>
+			</div>
 			<Button
 				aria-label={t("nextPage")}
-				disabled={page >= pageCount}
+				disabled={!canGoForward}
 				onClick={() => {
-					onStep(1);
+					onTurn(1);
 				}}
 				size="icon"
 				variant="outline"

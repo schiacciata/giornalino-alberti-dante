@@ -3,7 +3,6 @@ import { describe, expect, test } from "bun:test";
 import { clampPage } from "./clamp-page";
 import { getLoadPercent } from "./get-load-percent";
 import { getPageStep } from "./get-page-step";
-import { getPageWidth } from "./get-page-width";
 
 describe("clampPage", () => {
 	test("keeps the page inside the document", () => {
@@ -22,13 +21,6 @@ describe("getPageStep", () => {
 		expect(getPageStep("ArrowLeft")).toBe(-1);
 		expect(getPageStep("ArrowRight")).toBe(1);
 		expect(getPageStep("ArrowDown")).toBe(0);
-	});
-});
-
-describe("getPageWidth", () => {
-	test("follows the container up to the maximum", () => {
-		expect(getPageWidth(320.6)).toBe(320);
-		expect(getPageWidth(1200)).toBe(800);
 	});
 });
 

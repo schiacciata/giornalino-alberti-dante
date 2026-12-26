@@ -12,7 +12,7 @@ export const PdfLoading = ({
 	const { t } = useTranslation("reader");
 
 	return (
-		<output className="mx-auto flex w-full max-w-[800px] flex-col items-center gap-3">
+		<output className="mx-auto flex w-full max-w-sm flex-col items-center gap-3">
 			<p className="text-muted-foreground text-sm">
 				{percent === undefined
 					? t("loading")

@@ -1,50 +1,82 @@
-import { getPageWindow } from "@/lib/reader/get-page-window";
+import { useCallback } from "react";
 
-import { PdfPage } from "./pdf-page";
-import { useSwipe } from "./use-swipe";
+import { getLeafPages } from "@/lib/book/get-leaf-pages";
+import { getLeafWindow } from "@/lib/book/get-leaf-window";
+
+import { BookLeaf } from "./book-leaf";
+import { useBookDrag } from "./use-book-drag";
+import { useIsZoomed } from "./use-is-zoomed";
 
 import "@/styles/book.css";
 
 interface PageBookProps {
-	page: number;
 	pageCount: number;
+	turned: number;
+	maxTurned: number;
+	shown: number[];
+	spread: boolean;
 	width: number;
+	ratio: number;
 	slug: string;
-	onStep: (step: number) => void;
+	onTurn: (step: number) => void;
 	onRetry: () => void;
 }
 
 /**
- * The pages as leaves bound on the left. Turning only changes a leaf's state, so
- * CSS animates it, and the neighbouring pages are already rendered.
+ * The pages as leaves bound down the middle. Turning changes a leaf's state, so
+ * CSS animates it, and the pages on either side are already rendered.
  */
 export const PageBook = ({
-	page,
 	pageCount,
+	turned,
+	maxTurned,
+	shown,
+	spread,
 	width,
+	ratio,
 	slug,
-	onStep,
+	onTurn,
 	onRetry,
 }: PageBookProps) => {
-	const swipe = useSwipe(onStep);
+	const isZoomed = useIsZoomed();
+
+	const drag = useBookDrag({
+		turned,
+		maxTurned,
+		pageWidth: width,
+		spread,
+		onTurn,
+	});
+
+	const size = useCallback(
+		(node: HTMLDivElement | null) => {
+			node?.style.setProperty("--page-width", `${width}px`);
+			node?.style.setProperty("--ratio", String(ratio));
+		},
+		[width, ratio]
+	);
 
 	return (
-		<div data-book {...swipe}>
-			{getPageWindow(page, pageCount).map((number) => (
-				<div
-					data-leaf
-					data-turned={number < page}
-					inert={number !== page}
-					key={number}
-				>
-					<PdfPage
-						current={number === page}
-						onRetry={onRetry}
-						page={number}
-						slug={slug}
-						width={width}
-					/>
-				</div>
+		<div
+			{...drag}
+			data-book
+			data-end={spread && shown.length === 1 && turned > 0}
+			data-spread={spread}
+			data-start={spread && turned === 0}
+			data-zoomed={isZoomed}
+			ref={size}
+		>
+			{getLeafWindow(turned, pageCount, spread).map((leaf) => (
+				<BookLeaf
+					key={leaf}
+					leaf={leaf}
+					onRetry={onRetry}
+					pages={getLeafPages(leaf, pageCount, spread)}
+					shown={shown}
+					slug={slug}
+					turned={turned}
+					width={width}
+				/>
 			))}
 		</div>
 	);
