@@ -18,6 +18,7 @@ export const common = {
 	},
 	github: "Codice sorgente su GitHub",
 	footer: {
+		tagline: "Il giornalino scolastico, numero dopo numero.",
 		builtWith: "Fatto con",
 		love: "amore",
 	},
