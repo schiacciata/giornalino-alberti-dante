@@ -5,7 +5,7 @@ export const FooterLinks = () => {
 	const { t } = useTranslation("common");
 
 	return (
-		<ul className="flex justify-center gap-6 text-sm">
+		<ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
 			<li>
 				<Link className="hover:text-brand" to="/">
 					{t("nav.home")}
@@ -14,6 +14,21 @@ export const FooterLinks = () => {
 			<li>
 				<Link className="hover:text-brand" to="/archive">
 					{t("nav.archive")}
+				</Link>
+			</li>
+			<li>
+				<Link className="hover:text-brand" to="/about">
+					{t("footerNav.about")}
+				</Link>
+			</li>
+			<li>
+				<Link className="hover:text-brand" to="/contact">
+					{t("footerNav.contact")}
+				</Link>
+			</li>
+			<li>
+				<Link className="hover:text-brand" to="/privacy">
+					{t("footerNav.privacy")}
 				</Link>
 			</li>
 		</ul>

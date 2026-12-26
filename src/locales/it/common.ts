@@ -5,6 +5,11 @@ export const common = {
 		home: "Home",
 		archive: "Archivio",
 	},
+	footerNav: {
+		about: "Chi siamo",
+		contact: "Contatti",
+		privacy: "Privacy",
+	},
 	theme: {
 		toggle: "Cambia tema",
 		light: "Chiaro",
