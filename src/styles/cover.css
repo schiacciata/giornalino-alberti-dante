@@ -1,0 +1,55 @@
+/* A cover drawn as a thin booklet: spine, page edges and a shadow. */
+[data-booklet] {
+	perspective: 1400px;
+}
+
+[data-booklet] > span {
+	position: relative;
+	display: block;
+	border-radius: 2px 6px 6px 2px;
+	transform-origin: left center;
+	transition:
+		transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1),
+		box-shadow 0.5s;
+	box-shadow:
+		2px 1px 0 #efeae0,
+		3px 2px 0 #b9b2a4,
+		4px 3px 0 #efeae0,
+		5px 4px 0 #a8a193,
+		0 18px 28px -14px rgb(40 25 10 / 45%);
+}
+
+[data-booklet] img {
+	border-radius: 2px 6px 6px 2px;
+}
+
+[data-booklet] > span::after {
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: linear-gradient(
+		to right,
+		rgb(0 0 0 / 30%),
+		rgb(255 255 255 / 25%) 3%,
+		transparent 8%
+	);
+	content: "";
+}
+
+a:hover [data-booklet] > span,
+a:focus-visible [data-booklet] > span {
+	transform: translateY(-6px) rotateY(-16deg);
+	box-shadow:
+		2px 1px 0 #efeae0,
+		3px 2px 0 #b9b2a4,
+		4px 3px 0 #efeae0,
+		5px 4px 0 #a8a193,
+		14px 30px 34px -16px rgb(40 25 10 / 50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	a:hover [data-booklet] > span,
+	a:focus-visible [data-booklet] > span {
+		transform: none;
+	}
+}
