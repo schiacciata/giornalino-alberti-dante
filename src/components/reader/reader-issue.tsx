@@ -29,7 +29,7 @@ export const ReaderIssue = ({ issue }: { issue: Issue }) => {
 					<DownloadLink url={issue.url} />
 				</div>
 			</header>
-			<ClientPdfViewer url={issue.url} />
+			<ClientPdfViewer slug={issue.slug} url={issue.url} />
 			<AdjacentIssues path={issue.path} />
 		</article>
 	);

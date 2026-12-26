@@ -8,10 +8,10 @@ import { getLoadPercent } from "@/lib/reader/get-load-percent";
 import { getPageWidth } from "@/lib/reader/get-page-width";
 import { getPdfOptions } from "@/lib/reader/get-pdf-options";
 
+import { PageBook } from "./page-book";
 import { PageSwitcher } from "./page-switcher";
 import { PdfError } from "./pdf-error";
 import { PdfLoading } from "./pdf-loading";
-import { PdfPage } from "./pdf-page";
 import { ReadingProgress } from "./reading-progress";
 import { useElementWidth } from "./use-element-width";
 import { usePageNavigation } from "./use-page-navigation";
@@ -30,9 +30,11 @@ const logLoadError = (error: Error) => {
 
 export const PdfDocument = ({
 	url,
+	slug,
 	onRetry,
 }: {
 	url: string;
+	slug: string;
 	onRetry: () => void;
 }) => {
 	const [pageCount, setPageCount] = useState(0);
@@ -47,7 +49,7 @@ export const PdfDocument = ({
 				error={<PdfError onRetry={onRetry} />}
 				externalLinkTarget="_blank"
 				file={url}
-				loading={<PdfLoading percent={percent} />}
+				loading={<PdfLoading percent={percent} slug={slug} />}
 				onLoadError={logLoadError}
 				onLoadProgress={({ loaded, total }) => {
 					setPercent(getLoadPercent(loaded, total));
@@ -60,7 +62,14 @@ export const PdfDocument = ({
 				suspense={false}
 			>
 				{width !== undefined && (
-					<PdfPage onRetry={onRetry} page={page} width={getPageWidth(width)} />
+					<PageBook
+						onRetry={onRetry}
+						onStep={goBy}
+						page={page}
+						pageCount={pageCount}
+						slug={slug}
+						width={getPageWidth(width)}
+					/>
 				)}
 			</Document>
 			{pageCount > 0 && (
