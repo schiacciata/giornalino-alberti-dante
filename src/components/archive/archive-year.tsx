@@ -32,6 +32,9 @@ export const ArchiveYear = ({ year }: { year: number }) => {
 			>
 				<YearPager current={year} />
 			</PageHeader>
+			<p className="text-muted-foreground mx-auto max-w-2xl text-center text-sm text-pretty">
+				{t("yearIntro", { year })}
+			</p>
 			<IssueGrid issues={issues} />
 		</div>
 	);

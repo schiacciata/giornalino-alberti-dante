@@ -1,4 +1,6 @@
 export const reader = {
+	about:
+		"{{title}} is an issue of the school newspaper of the Alberti-Dante institute in Florence. Read it here in the browser, page by page, or download the PDF and read it whenever you like.",
 	backToYear: "Issues of {{year}}",
 	older: "Previous issue",
 	newer: "Next issue",

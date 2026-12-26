@@ -7,5 +7,7 @@ export const archive = {
 	subtitle: "Every issue, newest first.",
 	issueCount_one: "{{count}} issue",
 	issueCount_other: "{{count}} issues",
+	yearIntro:
+		"These are the {{year}} issues of the school newspaper of the Alberti-Dante institute in Florence. Open an issue to read it in the browser or download it as a PDF: no sign-up needed.",
 	otherYears: "Other years",
 } as const;

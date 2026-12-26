@@ -32,6 +32,9 @@ export const ReaderIssue = ({ issue }: { issue: Issue }) => {
 				</div>
 			</header>
 			<ClientPdfViewer slug={issue.slug} url={issue.url} />
+			<p className="text-muted-foreground mx-auto max-w-2xl text-center text-sm text-pretty">
+				{t("about", { title })}
+			</p>
 			<AdjacentIssues path={issue.path} />
 		</article>
 	);

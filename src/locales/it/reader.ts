@@ -1,4 +1,6 @@
 export const reader = {
+	about:
+		"{{title}} è un numero del giornalino scolastico dell'istituto Alberti-Dante di Firenze. Puoi sfogliarlo qui nel browser, pagina dopo pagina, oppure scaricare il PDF e leggerlo quando vuoi.",
 	backToYear: "Numeri del {{year}}",
 	older: "Numero precedente",
 	newer: "Numero successivo",
