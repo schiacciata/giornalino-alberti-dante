@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 
+import { PageHeader } from "@/components/layout/page-header";
 import { getIssueYears } from "@/lib/issues/get-issue-years";
 
 import { ArchiveYearSection } from "./archive-year-section";
@@ -10,13 +11,10 @@ export const Archive = () => {
 	const years = getIssueYears().toSorted((a, b) => b.year - a.year);
 
 	return (
-		<div className="flex flex-col gap-10">
-			<div className="border-foreground flex flex-col gap-4 border-b-4 border-double pb-6">
-				<h1 className="font-serif text-4xl font-bold sm:text-5xl">
-					{t("title")}
-				</h1>
+		<div className="flex flex-col gap-12">
+			<PageHeader subtitle={t("subtitle")} title={t("title")}>
 				<YearJump years={years.map(({ year }) => year)} />
-			</div>
+			</PageHeader>
 			{years.length === 0 ? (
 				<p className="text-muted-foreground">{t("empty")}</p>
 			) : null}
