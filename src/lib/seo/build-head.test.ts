@@ -34,6 +34,24 @@ describe("buildHead", () => {
 		expect(meta).toContainEqual({ property: "og:url", content: url });
 	});
 
+	test("keeps error pages out of search results", () => {
+		const { meta } = buildHead({ noIndex: true });
+
+		expect(meta).toContainEqual({ name: "robots", content: "noindex" });
+	});
+
+	test("uses a small social card for a portrait image", () => {
+		const { meta } = buildHead({
+			image: { path: "/covers/a.webp" },
+		});
+
+		expect(meta).toContainEqual({ name: "twitter:card", content: "summary" });
+		expect(meta).toContainEqual({
+			property: "og:image",
+			content: `${SITE.url}/covers/a.webp`,
+		});
+	});
+
 	test("falls back to the site title and description", () => {
 		const { meta } = buildHead({});
 

@@ -11,6 +11,7 @@ export const buildJsonLd = () => ({
 			"@type": ["HighSchool", "Organization"],
 			"@id": INSTITUTE_ID,
 			name: INSTITUTE.name,
+			description: INSTITUTE.description,
 			url: INSTITUTE.url,
 			logo: new URL(INSTITUTE.logo, SITE.url).href,
 			email: INSTITUTE.email,
