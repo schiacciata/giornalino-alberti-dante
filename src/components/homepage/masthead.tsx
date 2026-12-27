@@ -10,7 +10,8 @@ export const Masthead = ({ latest }: { latest: Issue | undefined }) => {
 	const { t } = useTranslation("home");
 
 	return (
-		<header className="flex flex-col gap-4 text-center">
+		// Not a <header>: text extractors drop those, and this is the page's content.
+		<div className="flex flex-col gap-4 text-center">
 			<p className="text-brand text-xs font-semibold tracking-widest uppercase">
 				{`${INSTITUTE.name} · ${INSTITUTE.city}`}
 			</p>
@@ -22,6 +23,6 @@ export const Masthead = ({ latest }: { latest: Issue | undefined }) => {
 			</p>
 			<p className="mx-auto max-w-2xl text-sm text-pretty">{t("about")}</p>
 			{latest ? <Dateline latest={latest} /> : null}
-		</header>
+		</div>
 	);
 };
